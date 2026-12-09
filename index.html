@@ -1,1747 +1,259 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Gah Souza Dev — Engenharia de Software, Robótica & IA</title>
-    <meta name="description" content="Emerson Gabriel (Gah Souza Dev) — Desenvolvedor Full Stack, criador de robótica educacional, automação e inteligência artificial com ESP32, visão computacional e sistemas embarcados.">
-    <meta name="keywords" content="robótica educacional, ESP32, visão computacional, braço robótico, rover, automação, IA, full stack developer, engenharia de software, Gah Souza Dev, Controle Universal">
-    <meta property="og:title" content="Gah Souza Dev — Robótica, IA & Desenvolvimento">
-    <meta property="og:description" content="Mini-documentários, projetos open-source e código para quem constrói o futuro com as próprias mãos. Conheça o Controle Universal V-1.0.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://gahsouzadev.github.io">
-    <meta property="og:image" content="https://gahsouzadev.github.io/profile.png">
-    <link rel="icon" href="profile1.png" type="image/png">
-
-    <!-- Fonts com swap e fallback precisos -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        /* ============================================================
-           DESIGN SYSTEM — Gah Souza Dev
-           Precisão absoluta, contraste impecável, movimento com propósito.
-        ============================================================ */
-        :root {
-            /* Cores principais */
-            --gold:        #D98E04;
-            --gold-deep:   #C17D03;
-            --gold-pale:   #F5B041;
-            --white:       #FCFCFC;
-            --black:       #030304;
-            --gray-950:    #0A0A0B;
-            --gray-900:    #0F0F10;
-            --gray-800:    #18181B;
-            --gray-700:    #222226;
-            --gray-600:    #2E2E33;
-            --gray-500:    #52525B;
-            --gray-400:    #71717A;
-            --gray-300:    #A1A1AA;
-            --gray-200:    #D4D4D8;
-            --gray-100:    #F4F4F5;
-
-            /* Tipografia */
-            --font-display: 'Syne', sans-serif;
-            --font-mono:    'DM Mono', monospace;
-            --font-sans:    'DM Sans', sans-serif;
-
-            /* Espaçamento & grid */
-            --nav-height:  80px;
-            --container-max: 1280px;
-            --gap-section: 120px;
-            --gap-grid:    80px;
-            --radius-sm:   2px;
-            --radius-md:   4px;
-            --radius-lg:   8px;
-
-            /* Transições */
-            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
-            --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
-        }
-
-        /* Reset absoluto */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background: var(--black);
-            color: var(--white);
-            line-height: 1.6;
-            overflow-x: hidden;
-            cursor: none;
-            isolation: isolate;
-        }
-
-        /* Seleção estilizada */
-        ::selection {
-            background: var(--gold);
-            color: var(--black);
-            text-shadow: none;
-        }
-
-        /* Scrollbar mínima e elegante */
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 0; }
-
-        /* Imagens responsivas por padrão */
-        img { display: block; max-width: 100%; height: auto; }
-
-        /* Links sem sublinhado */
-        a { color: inherit; text-decoration: none; }
-
-        /* Botões reset */
-        button {
-            font-family: inherit;
-            cursor: none;
-            border: none;
-            background: none;
-            color: inherit;
-        }
-
-        ul, ol { list-style: none; }
-
-        /* ============================================================
-           CUSTOM CURSOR — Precisão milimétrica
-        ============================================================ */
-        .cursor-dot,
-        .cursor-ring {
-            position: fixed;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: 99999;
-            will-change: transform;
-        }
-        .cursor-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--gold);
-            border-radius: 50%;
-            mix-blend-mode: difference;
-            transform: translate(-50%, -50%);
-        }
-        .cursor-ring {
-            width: 40px;
-            height: 40px;
-            border: 1.5px solid rgba(217, 142, 4, 0.5);
-            border-radius: 50%;
-            mix-blend-mode: difference;
-            transform: translate(-50%, -50%);
-            transition: width 0.3s var(--ease-out-back), height 0.3s var(--ease-out-back), border-color 0.3s;
-        }
-        /* Estado hover do cursor */
-        body.cursor-hover .cursor-ring {
-            width: 64px;
-            height: 64px;
-            border-color: var(--gold);
-            background: rgba(217, 142, 4, 0.05);
-        }
-        body.cursor-hover .cursor-dot {
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0;
-        }
-
-        /* ============================================================
-           UTILITÁRIOS TIPOGRÁFICOS
-        ============================================================ */
-        .label-mono {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--gold);
-            display: block;
-            margin-bottom: 16px;
-        }
-        .heading-xl {
-            font-family: var(--font-display);
-            font-size: clamp(3.25rem, 7vw, 7rem);
-            font-weight: 800;
-            line-height: 0.95;
-            letter-spacing: -0.03em;
-        }
-        .heading-lg {
-            font-family: var(--font-display);
-            font-size: clamp(2.2rem, 4vw, 3.8rem);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.02em;
-        }
-        .heading-md {
-            font-family: var(--font-display);
-            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-        .divider-gold {
-            width: 56px;
-            height: 2px;
-            background: var(--gold);
-            margin: 24px 0;
-            border-radius: 1px;
-        }
-
-        /* ============================================================
-           BOTÕES
-        ============================================================ */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px 32px;
-            font-family: var(--font-display);
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.02em;
-            border-radius: var(--radius-sm);
-            transition: all 0.35s var(--ease-out-expo);
-            position: relative;
-            overflow: hidden;
-            white-space: nowrap;
-            background: transparent;
-            border: 1.5px solid transparent;
-        }
-        .btn-primary {
-            background: var(--gold);
-            color: var(--black);
-            border-color: var(--gold);
-            font-weight: 700;
-        }
-        .btn-primary:hover {
-            background: var(--gold-deep);
-            border-color: var(--gold-deep);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 40px rgba(217, 142, 4, 0.3);
-        }
-        .btn-outline {
-            border-color: rgba(252, 252, 252, 0.25);
-            color: var(--white);
-        }
-        .btn-outline:hover {
-            background: var(--white);
-            color: var(--black);
-            border-color: var(--white);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 40px rgba(0,0,0,0.5);
-        }
-        .btn-sm {
-            padding: 10px 20px;
-            font-size: 0.8rem;
-        }
-
-        /* ============================================================
-           NAVEGAÇÃO PRINCIPAL — Fixa, vidro fosco, sem falhas
-        ============================================================ */
-        #main-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: var(--nav-height);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
-        }
-        #main-nav.scrolled {
-            background: rgba(3, 3, 4, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 1px 0 rgba(255,255,255,0.06);
-        }
-        .nav-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: min(92%, var(--container-max));
-            margin: 0 auto;
-        }
-        .nav-logo {
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 1.4rem;
-            letter-spacing: -0.02em;
-            color: var(--white);
-        }
-        .nav-logo span { color: var(--gold); }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 48px;
-        }
-        .nav-link {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--gray-300);
-            transition: color 0.25s;
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 0;
-            height: 1.5px;
-            background: var(--gold);
-            transition: width 0.3s var(--ease-out-expo);
-        }
-        .nav-link:hover { color: var(--white); }
-        .nav-link:hover::after { width: 100%; }
-
-        /* Hamburguer mobile */
-        .nav-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            padding: 8px;
-            z-index: 1001;
-        }
-        .nav-toggle span {
-            display: block;
-            width: 26px;
-            height: 2px;
-            background: var(--white);
-            transition: all 0.3s var(--ease-out-expo);
-            transform-origin: center;
-        }
-        .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-        /* Menu mobile overlay */
-        .mobile-menu {
-            position: fixed;
-            inset: 0;
-            background: rgba(3, 3, 4, 0.98);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 48px;
-            transform: translateY(-100%);
-            transition: transform 0.5s var(--ease-out-expo);
-        }
-        .mobile-menu.open { transform: translateY(0); }
-        .mobile-menu .nav-link {
-            font-family: var(--font-display);
-            font-size: 2.8rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            text-transform: none;
-            color: var(--white);
-        }
-        .mobile-menu .nav-link:hover { color: var(--gold); }
-
-        /* ============================================================
-           HERO — Impacto vertical com grid de fundo e glows
-        ============================================================ */
-        #hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: var(--nav-height);
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-        }
-        .hero-bg-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(217, 142, 4, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(217, 142, 4, 0.04) 1px, transparent 1px);
-            background-size: 64px 64px;
-            pointer-events: none;
-        }
-        .hero-glow-primary {
-            position: absolute;
-            width: 800px;
-            height: 800px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(217,142,4,0.1) 0%, transparent 70%);
-            top: -300px;
-            right: -200px;
-            pointer-events: none;
-        }
-        .hero-glow-secondary {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(217,142,4,0.07) 0%, transparent 70%);
-            bottom: -100px;
-            left: 20%;
-            pointer-events: none;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            width: min(92%, var(--container-max));
-            margin: 0 auto;
-            padding: 40px 0 80px;
-        }
-        .hero-overline {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 48px;
-        }
-        .hero-overline-line {
-            width: 64px;
-            height: 1px;
-            background: var(--gold);
-        }
-        .hero-title {
-            margin-bottom: 28px;
-        }
-        .hero-title em {
-            font-style: normal;
-            color: var(--gold);
-            position: relative;
-        }
-        .hero-subtitle {
-            font-size: clamp(1rem, 1.6vw, 1.25rem);
-            color: var(--gray-300);
-            max-width: 540px;
-            font-weight: 350;
-            margin-bottom: 56px;
-            line-height: 1.7;
-        }
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        /* Stats strip dentro do hero */
-        .hero-stats {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0;
-            margin-top: 80px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            padding-top: 36px;
-        }
-        .stat-item {
-            flex: 1 1 150px;
-            padding: 0 40px 0 0;
-            border-right: 1px solid rgba(255,255,255,0.08);
-            margin-bottom: 16px;
-        }
-        .stat-item:last-child { border-right: none; }
-        .stat-num {
-            font-family: var(--font-display);
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--gold);
-            line-height: 1;
-        }
-        .stat-label {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--gray-400);
-            margin-top: 8px;
-        }
-
-        /* Scroll hint inferior */
-        .scroll-indicator {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            margin-top: 60px;
-            color: var(--gray-500);
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-        }
-        .scroll-line-animated {
-            width: 1px;
-            height: 48px;
-            background: linear-gradient(to bottom, var(--gold), transparent);
-            animation: scrollPulse 2s ease-in-out infinite;
-        }
-        @keyframes scrollPulse {
-            0%, 100% { opacity: 1; transform: scaleY(1); }
-            50% { opacity: 0.3; transform: scaleY(0.5); }
-        }
-
-        /* ============================================================
-           SEÇÕES GERAIS
-        ============================================================ */
-        .section {
-            padding: var(--gap-section) 0;
-            position: relative;
-        }
-        .section-dark { background: var(--gray-950); }
-        .section-black { background: var(--black); }
-        .container {
-            width: min(92%, var(--container-max));
-            margin: 0 auto;
-        }
-        .section-header {
-            margin-bottom: 64px;
-        }
-
-        /* ============================================================
-           SOBRE — Grid com imagem e texto perfeitamente alinhados
-        ============================================================ */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--gap-grid);
-            align-items: center;
-        }
-        .about-image-wrapper {
-            position: relative;
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            background: var(--gray-800);
-        }
-        .about-image {
-            width: 100%;
-            aspect-ratio: 4/5;
-            object-fit: cover;
-            filter: grayscale(25%) contrast(1.05);
-            transition: filter 0.5s;
-        }
-        .about-image-wrapper:hover .about-image {
-            filter: grayscale(0%) contrast(1.1);
-        }
-        .about-badge {
-            position: absolute;
-            bottom: 24px;
-            right: 24px;
-            background: var(--gold);
-            color: var(--black);
-            padding: 16px 24px;
-            border-radius: var(--radius-sm);
-            text-align: center;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.5);
-        }
-        .about-badge-number {
-            font-family: var(--font-display);
-            font-size: 2.5rem;
-            font-weight: 800;
-            line-height: 1;
-        }
-        .about-badge-text {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-        }
-        .about-text p {
-            font-size: 1.05rem;
-            color: var(--gray-200);
-            margin-bottom: 20px;
-            line-height: 1.8;
-            font-weight: 350;
-        }
-        .about-text strong { color: var(--white); font-weight: 600; }
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 32px;
-        }
-        .tech-tag {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.08em;
-            padding: 7px 16px;
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: var(--radius-sm);
-            color: var(--gray-300);
-            transition: all 0.25s;
-        }
-        .tech-tag:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(217,142,4,0.06);
-        }
-
-        /* ============================================================
-           CANAL — Layout assimétrico com destaque visual
-        ============================================================ */
-        .channel-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: var(--gap-grid);
-            align-items: center;
-        }
-        .channel-text .heading-lg { margin-bottom: 28px; }
-        .channel-text p {
-            color: var(--gray-200);
-            font-size: 1rem;
-            line-height: 1.8;
-            font-weight: 350;
-            margin-bottom: 36px;
-        }
-        .feature-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-bottom: 40px;
-        }
-        .feature-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-            padding: 20px;
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: var(--radius-sm);
-            transition: all 0.3s;
-            background: rgba(255,255,255,0.02);
-        }
-        .feature-item:hover {
-            border-color: rgba(217,142,4,0.25);
-            background: rgba(217,142,4,0.03);
-            transform: translateX(8px);
-        }
-        .feature-icon {
-            font-size: 1.3rem;
-            color: var(--gold);
-            width: 36px;
-            text-align: center;
-        }
-        .feature-title {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-        .feature-desc {
-            font-size: 0.8rem;
-            color: var(--gray-400);
-            line-height: 1.5;
-        }
-        .channel-preview {
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            background: var(--gray-800);
-            box-shadow: 0 32px 64px rgba(0,0,0,0.5);
-        }
-        .video-placeholder {
-            aspect-ratio: 16/9;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            background: linear-gradient(135deg, #1a1a1e, #0a0a0b);
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .video-placeholder:hover {
-            background: linear-gradient(135deg, #222, #111);
-        }
-        .play-circle {
-            width: 72px;
-            height: 72px;
-            background: var(--gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            color: var(--black);
-            transition: transform 0.3s var(--ease-out-back), box-shadow 0.3s;
-        }
-        .video-placeholder:hover .play-circle {
-            transform: scale(1.1);
-            box-shadow: 0 0 0 20px rgba(217, 142, 4, 0.15);
-        }
-        .channel-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 20px;
-            background: var(--gray-900);
-            border-top: 1px solid rgba(255,255,255,0.06);
-            font-size: 0.8rem;
-        }
-
-        /* ============================================================
-           CONTROLE UNIVERSAL — Grid com vídeo e descrição
-        ============================================================ */
-        .controle-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--gap-grid);
-            align-items: center;
-        }
-        .video-responsive {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%; /* 16:9 */
-            height: 0;
-            overflow: hidden;
-            border-radius: var(--radius-md);
-            background: var(--gray-800);
-            border: 1px solid rgba(255,255,255,0.08);
-            box-shadow: 0 24px 48px rgba(0,0,0,0.4);
-        }
-        .video-responsive iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-        .feature-badge {
-            display: inline-block;
-            background: rgba(217,142,4,0.2);
-            color: var(--gold);
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
-            padding: 6px 14px;
-            border-radius: var(--radius-sm);
-            margin-bottom: 20px;
-            border: 1px solid rgba(217,142,4,0.3);
-        }
-        .controle-text p {
-            color: var(--gray-200);
-            font-size: 1.05rem;
-            line-height: 1.7;
-            margin-bottom: 24px;
-        }
-        .feature-list-compact {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin: 32px 0;
-        }
-        .feature-list-compact .feature-item {
-            padding: 0;
-            border: none;
-            background: none;
-            transform: none;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            border-radius: 0;
-        }
-        .feature-list-compact .feature-item:hover {
-            transform: translateX(6px);
-            border-bottom-color: rgba(217,142,4,0.3);
-            background: none;
-        }
-
-        /* ============================================================
-           PROJETOS — Cards refinados com filtro
-        ============================================================ */
-        .filter-bar {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 48px;
-            flex-wrap: wrap;
-        }
-        .filter-btn {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            padding: 10px 22px;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: var(--radius-sm);
-            color: var(--gray-400);
-            transition: all 0.25s;
-            background: transparent;
-        }
-        .filter-btn.active {
-            background: var(--gold);
-            color: var(--black);
-            border-color: var(--gold);
-        }
-        .filter-btn:hover:not(.active) {
-            color: var(--white);
-            border-color: rgba(255,255,255,0.3);
-        }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 28px;
-        }
-        .project-card {
-            background: var(--gray-800);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            transition: all 0.4s var(--ease-out-expo);
-            display: flex;
-            flex-direction: column;
-        }
-        .project-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(217,142,4,0.4);
-            box-shadow: 0 28px 56px rgba(0,0,0,0.5), 0 0 0 1px rgba(217,142,4,0.2);
-        }
-        .card-image-wrap {
-            position: relative;
-            aspect-ratio: 16/9;
-            background: var(--gray-700);
-            overflow: hidden;
-        }
-        .card-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s var(--ease-out-expo);
-        }
-        .project-card:hover .card-image { transform: scale(1.05); }
-        .card-category-badge {
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            padding: 5px 12px;
-            background: rgba(3,3,4,0.8);
-            border: 1px solid rgba(217,142,4,0.5);
-            color: var(--gold);
-            border-radius: var(--radius-sm);
-        }
-        .card-body {
-            padding: 24px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .card-title {
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .card-description {
-            font-size: 0.85rem;
-            color: var(--gray-400);
-            line-height: 1.65;
-            flex: 1;
-            margin-bottom: 24px;
-        }
-        .tech-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 24px;
-        }
-        .chip {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            padding: 4px 10px;
-            background: rgba(255,255,255,0.05);
-            border-radius: var(--radius-sm);
-            color: var(--gray-300);
-        }
-        .card-footer {
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding-top: 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .project-link {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: gap 0.2s;
-        }
-        .project-link:hover { gap: 12px; }
-
-        /* ============================================================
-           RECURSOS — Grid de preview com coming soon
-        ============================================================ */
-        .resources-coming {
-            text-align: center;
-            padding: 60px 40px;
-            border: 1px dashed rgba(217,142,4,0.25);
-            border-radius: var(--radius-md);
-            margin-bottom: 64px;
-            background: rgba(217,142,4,0.02);
-        }
-        .resources-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
-        }
-        .resource-card {
-            padding: 28px 24px;
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: var(--radius-sm);
-            transition: all 0.3s;
-            background: var(--gray-900);
-        }
-        .resource-card:hover {
-            border-color: rgba(217,142,4,0.3);
-            transform: translateY(-4px);
-            background: var(--gray-800);
-        }
-        .resource-icon {
-            font-size: 1.8rem;
-            color: var(--gold);
-            margin-bottom: 20px;
-        }
-
-        /* ============================================================
-           CONTATO — Dualidade clara
-        ============================================================ */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--gap-grid);
-            align-items: start;
-        }
-        .contact-links-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-top: 36px;
-        }
-        .contact-link-card {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 18px 22px;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: var(--radius-sm);
-            transition: all 0.3s;
-            color: var(--white);
-        }
-        .contact-link-card:hover {
-            border-color: rgba(217,142,4,0.4);
-            background: rgba(217,142,4,0.04);
-            transform: translateX(8px);
-        }
-        .email-highlight {
-            background: var(--gold);
-            color: var(--black);
-            padding: 48px 40px;
-            border-radius: var(--radius-md);
-            position: relative;
-            overflow: hidden;
-        }
-        .email-highlight::before {
-            content: '';
-            position: absolute;
-            top: -40px;
-            right: -40px;
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: rgba(0,0,0,0.08);
-            pointer-events: none;
-        }
-        .email-highlight .label-mono { color: rgba(0,0,0,0.6); }
-        .email-highlight .heading-md { color: var(--black); }
-        .btn-dark {
-            background: var(--black);
-            color: var(--gold);
-            border: none;
-        }
-        .btn-dark:hover {
-            background: #111;
-            color: var(--gold-pale);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 36px rgba(0,0,0,0.4);
-        }
-
-        /* ============================================================
-           FOOTER
-        ============================================================ */
-        .footer {
-            background: var(--black);
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding: 48px 0;
-        }
-        .footer-grid {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 32px;
-        }
-        .footer-links {
-            display: flex;
-            gap: 36px;
-            flex-wrap: wrap;
-        }
-        .footer-links a {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gray-400);
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: var(--gold); }
-        .social-icons {
-            display: flex;
-            gap: 12px;
-        }
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gray-400);
-            transition: all 0.3s;
-        }
-        .social-icon:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(217,142,4,0.08);
-            transform: translateY(-3px);
-        }
-        .copyright {
-            width: 100%;
-            text-align: center;
-            padding-top: 32px;
-            margin-top: 32px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            letter-spacing: 0.12em;
-            color: var(--gray-500);
-        }
-
-        /* ============================================================
-           ANIMAÇÕES DE ENTRADA (Intersection Observer)
-        ============================================================ */
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
-        .delay-4 { transition-delay: 0.4s; }
-        .delay-5 { transition-delay: 0.5s; }
-
-        /* ============================================================
-           RESPONSIVIDADE — Tudo alinhado em qualquer tela
-        ============================================================ */
-        @media (max-width: 1024px) {
-            .about-grid,
-            .channel-grid,
-            .contact-grid,
-            .controle-grid {
-                grid-template-columns: 1fr;
-                gap: 56px;
-            }
-            .nav-links { display: none; }
-            .nav-toggle { display: flex; }
-            .hero-stats { flex-wrap: wrap; }
-            .stat-item { flex: 1 1 45%; border-right: none; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-            .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.06); }
-        }
-        @media (max-width: 640px) {
-            :root { --gap-section: 80px; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .hero-title { font-size: 2.8rem; }
-            .btn { padding: 12px 24px; font-size: 0.8rem; }
-            .about-badge { bottom: 12px; right: 12px; padding: 12px 18px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gah Souza, desenvolvedor de jogos, sistemas e robôs</title>
+  <meta name="description" content="Emerson Gabriel Souza (Gah Souza) é desenvolvedor full stack. Jogue o LastLine, monte um PC no MontaCerto, baixe programas gratuitos e veja os projetos de robótica.">
+  <link rel="canonical" href="https://gahsouza.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gahsouza.com.br/">
+  <meta property="og:title" content="Gah Souza, desenvolvedor de jogos, sistemas e robôs">
+  <meta property="og:description" content="Jogos para jogar agora, programas para baixar e robôs de verdade.">
+  <meta property="og:image" content="https://gahsouza.com.br/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#9c4502">
+  <link rel="icon" href="assets/img/icone.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Custom cursor -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
-
-    <!-- Navegação -->
-    <nav id="main-nav">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">Gah<span>Souza</span>.dev</a>
-            <div class="nav-links">
-                <a href="#sobre" class="nav-link">Sobre</a>
-                <a href="#canal" class="nav-link">Canal</a>
-                <a href="#controle-universal" class="nav-link">Controle</a>
-                <a href="#projetos" class="nav-link">Projetos</a>
-                <a href="#recursos" class="nav-link">Recursos</a>
-                <a href="#contato" class="nav-link">Contato</a>
-            </div>
-            <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="btn btn-primary btn-sm nav-cta">
-                <i class="fab fa-youtube"></i> Inscrever
-            </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
+  <header class="topo">
+    <a class="marca" href="#inicio">Gah Souza</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Seções">
+      <a href="#jogos">Jogos</a>
+      <a href="#programas">Programas</a>
+      <a href="#baixar">Baixar</a>
+      <a href="#robotica">Robótica</a>
+      <a href="#sobre">Sobre mim</a>
+      <a class="btn btn-claro" href="#contato">Falar comigo</a>
     </nav>
+  </header>
 
-    <!-- Menu mobile -->
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="#sobre" class="nav-link">Sobre</a>
-        <a href="#canal" class="nav-link">Canal</a>
-        <a href="#controle-universal" class="nav-link">Controle</a>
-        <a href="#projetos" class="nav-link">Projetos</a>
-        <a href="#recursos" class="nav-link">Recursos</a>
-        <a href="#contato" class="nav-link">Contato</a>
-        <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="btn btn-primary" style="margin-top:20px">
-            <i class="fab fa-youtube"></i> Inscrever-se
-        </a>
-    </div>
+  <main id="conteudo">
 
-    <!-- Hero -->
-    <section id="hero">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-glow-primary"></div>
-        <div class="hero-glow-secondary"></div>
-        <div class="hero-content">
-            <div class="hero-overline reveal">
-                <div class="hero-overline-line"></div>
-                <span class="label-mono" style="margin-bottom:0">Full Stack · Robótica · IA</span>
-            </div>
-            <h1 class="heading-xl hero-title reveal delay-1">
-                Construindo<br>o <em>futuro</em><br>linha a linha.
-            </h1>
-            <p class="hero-subtitle reveal delay-2">
-                Desenvolvedor Full Stack, criador de robótica educacional e automação com ESP32. Mini-documentários no YouTube, código open-source e projetos que saem da tela e ganham o mundo físico.
-            </p>
-            <div class="hero-actions reveal delay-3">
-                <a href="#projetos" class="btn btn-primary">
-                    Ver Projetos <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="btn btn-outline">
-                    <i class="fab fa-youtube"></i> YouTube
-                </a>
-            </div>
-            <div class="hero-stats reveal delay-4">
-                <div class="stat-item">
-                    <div class="stat-num">4+</div>
-                    <div class="stat-label">Anos de código</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-num">20+</div>
-                    <div class="stat-label">Projetos entregues</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-num">ESP32</div>
-                    <div class="stat-label">Hardware favorito</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-num">∞</div>
-                    <div class="stat-label">Curiosidade</div>
-                </div>
-            </div>
-            <div class="scroll-indicator">
-                <span>Scroll</span>
-                <div class="scroll-line-animated"></div>
-            </div>
+    <section class="abertura" id="inicio">
+      <div class="abertura-texto">
+        <p class="quem">Emerson Gabriel Souza, desenvolvedor full stack</p>
+        <h1>Faço jogos, sistemas e robôs. Pode testar.</h1>
+        <p class="resumo">Nada aqui é maquete: o jogo está no ar, o site de hardware recomenda peça de verdade e os programas você baixa e usa.</p>
+        <div class="acoes">
+          <a class="btn btn-claro" href="https://lastline.app.br" target="_blank" rel="noopener">Jogar o LastLine</a>
+          <a class="btn btn-linha" href="#baixar">Baixar meus programas</a>
         </div>
+      </div>
+      <img class="retrato" src="assets/img/eu.webp" width="1000" height="1236" alt="Emerson Gabriel Souza sentado em frente a um fundo laranja" fetchpriority="high">
     </section>
 
-    <!-- Sobre -->
-    <section id="sobre" class="section section-dark">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image-wrapper reveal">
-                    <img src="profile.png" alt="Emerson Gabriel — Gah Souza Dev" class="about-image">
-                    <div class="about-badge">
-                        <div class="about-badge-number">FS</div>
-                        <div class="about-badge-text">Full Stack<br>& Embedded</div>
-                    </div>
-                </div>
-                <div class="about-text reveal delay-2">
-                    <span class="label-mono">Quem sou eu</span>
-                    <div class="divider-gold"></div>
-                    <h2 class="heading-lg" style="margin-bottom:24px">Emerson Gabriel<br><span style="color:var(--gold)">Gah Souza Dev</span></h2>
-                    <p>
-                        Sou um <strong>desenvolvedor Full Stack</strong> com anos de experiência real — não apenas teoria. Atuo com front-end, back-end, sistemas embarcados, robótica educacional e inteligência artificial aplicada.
-                    </p>
-                    <p>
-                        Meus projetos saem do código e ganham o <strong>mundo físico</strong>: rovers com ESP32-CAM e visão computacional, braços robóticos, sistemas de automação — tudo construído do zero, com as próprias mãos.
-                    </p>
-                    <p>
-                        Documento tudo no YouTube como <strong>mini-documentários</strong> para quem aprende construindo coisas reais, não apenas copiando tutoriais.
-                    </p>
-                    <div class="tech-tags">
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">C++ / Arduino</span>
-                        <span class="tech-tag">ESP32</span>
-                        <span class="tech-tag">OpenCV</span>
-                        <span class="tech-tag">TensorFlow Lite</span>
-                        <span class="tech-tag">PHP</span>
-                        <span class="tech-tag">Git</span>
-                        <span class="tech-tag">UI/UX</span>
-                        <span class="tech-tag">ROS</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="bancada" aria-label="Projetos em destaque funcionando">
+      <div class="bancada-abas" role="tablist">
+        <button role="tab" id="aba-lastline" aria-controls="palco" aria-selected="true" data-aba="lastline">LastLine<small>jogo de tiro online</small></button>
+        <button role="tab" id="aba-montacerto" aria-controls="palco" aria-selected="false" tabindex="-1" data-aba="montacerto">MontaCerto<small>monta seu PC</small></button>
+        <button role="tab" id="aba-leverec" aria-controls="palco" aria-selected="false" tabindex="-1" data-aba="leverec">LeveRec<small>grava a tela</small></button>
+        <button role="tab" id="aba-dino" aria-controls="palco" aria-selected="false" tabindex="-1" data-aba="dino">D.I.N.O.<small>robô bípede</small></button>
+      </div>
+      <div class="palco" id="palco" role="tabpanel" aria-labelledby="aba-lastline">
+        <video id="palco-video" src="assets/video/lastline.mp4" poster="assets/img/lastline-capa.webp" muted loop playsinline preload="metadata"></video>
+        <img id="palco-img" alt="" hidden>
+      </div>
+      <div class="palco-rodape">
+        <p id="palco-texto">Gravação do site do LastLine, com os modos, o arsenal e os veículos em 3D.</p>
+        <button type="button" class="pausar" id="pausar">Pausar vídeo</button>
+        <a class="btn btn-escuro" id="palco-link" href="https://lastline.app.br" target="_blank" rel="noopener">Abrir o LastLine</a>
+      </div>
     </section>
 
-    <!-- Canal -->
-    <section id="canal" class="section section-black">
-        <div class="container">
-            <div class="channel-grid">
-                <div class="channel-text reveal">
-                    <span class="label-mono">YouTube</span>
-                    <div class="divider-gold"></div>
-                    <h2 class="heading-lg">Mini-docs de<br><span style="color:var(--gold)">projetos reais</span></h2>
-                    <p>
-                        No canal, o foco é a construção de ponta a ponta: conceito, erros, código, hardware e resultado final. Nada de tutoriais genéricos — aqui é engenharia na prática.
-                    </p>
-                    <div class="feature-list">
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fas fa-robot"></i></div>
-                            <div>
-                                <div class="feature-title">Robótica Educacional</div>
-                                <div class="feature-desc">Rovers com ESP32-CAM, braços robóticos, controle remoto e visão computacional.</div>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fas fa-brain"></i></div>
-                            <div>
-                                <div class="feature-title">IA Embarcada</div>
-                                <div class="feature-desc">OpenCV, TensorFlow Lite e modelos rodando diretamente em microcontroladores.</div>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fas fa-microchip"></i></div>
-                            <div>
-                                <div class="feature-title">Automação & ESP32</div>
-                                <div class="feature-desc">Sistemas IoT, automação residencial, sensores e atuadores inteligentes.</div>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="btn btn-primary">
-                        <i class="fab fa-youtube"></i> Visitar Canal
-                    </a>
-                </div>
-                <div class="channel-preview reveal delay-2">
-                    <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" aria-label="Visitar canal no YouTube">
-                        <div class="video-placeholder">
-                            <div class="play-circle">
-                                <i class="fas fa-play" style="margin-left:4px"></i>
-                            </div>
-                            <div style="text-align:center">
-                                <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem">@GahSouzaDev</div>
-                                <div class="label-mono" style="margin-bottom:0;color:var(--gray-400)">YOUTUBE</div>
-                            </div>
-                        </div>
-                    </a>
-                    <div class="channel-bar">
-                        <span><i class="fab fa-youtube" style="color:#FF0000;margin-right:8px"></i> GahSouzaDev</span>
-                        <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="btn btn-primary btn-sm">Inscrever</a>
-                    </div>
-                </div>
-            </div>
+    <section class="caso lastline" id="lastline">
+      <div class="caso-cabeca">
+        <h2>LastLine</h2>
+        <p>Um jogo de tiro multiplayer que abre direto no navegador, de graça e sem instalar. Tem Battle Royale, modo tático com bomba, hordas de zumbis, dinossauros e campanha.</p>
+        <div class="acoes">
+          <a class="btn btn-ll" href="https://lastline.app.br/jogar" target="_blank" rel="noopener">Jogar agora</a>
+          <a class="btn btn-linha" href="https://lastline.app.br" target="_blank" rel="noopener">Ver o site do jogo</a>
         </div>
+      </div>
+      <dl class="numeros">
+        <div><dt>mapas</dt><dd>30</dd></div>
+        <div><dt>modos de jogo</dt><dd>10+</dd></div>
+        <div><dt>personagens</dt><dd>90+</dd></div>
+        <div><dt>armas</dt><dd>130+</dd></div>
+      </dl>
+      <div class="galeria">
+        <button type="button" data-ampliar="assets/img/ll-tatico.webp"><img src="assets/img/ll-tatico.webp" loading="lazy" width="1100" height="620" alt="Partida no modo tático, com a contagem de rodada e o aviso de luta"><span>Modo tático em partida</span></button>
+        <button type="button" data-ampliar="assets/img/ll-aviao.webp"><img src="assets/img/ll-aviao.webp" loading="lazy" width="1100" height="618" alt="Avião de transporte sobre a ilha antes do salto no Battle Royale"><span>Salto do Battle Royale</span></button>
+        <button type="button" data-ampliar="assets/img/ll-modo-bomba.webp"><img src="assets/img/ll-modo-bomba.webp" loading="lazy" width="1100" height="620" alt="Visão em primeira pessoa levando a bomba até os pontos A e B"><span>Modo bomba</span></button>
+        <button type="button" data-ampliar="assets/img/ll-arsenal.webp"><img src="assets/img/ll-arsenal.webp" loading="lazy" width="1100" height="619" alt="Tela de arsenal com a arma em 3D e os atributos"><span>Arsenal em 3D</span></button>
+        <button type="button" data-ampliar="assets/img/ll-bestiario.webp"><img src="assets/img/ll-bestiario.webp" loading="lazy" width="800" height="420" alt="Bestiário com a ficha de um dinossauro"><span>Bestiário</span></button>
+        <button type="button" data-ampliar="assets/img/ll-elo.webp"><img src="assets/img/ll-elo.webp" loading="lazy" width="1100" height="620" alt="Tela de subida de elo para Bronze três"><span>Partidas ranqueadas</span></button>
+      </div>
+      <div class="bastidores">
+        <h3>Por baixo do capô</h3>
+        <ul>
+          <li><strong>Quem manda é o servidor.</strong> Movimento e combate são conferidos no servidor, o que dificulta trapaça.</li>
+          <li><strong>Feito com Three.js, Node, WebSocket e SQLite.</strong> Contas, salas, amigos, ranking e torneios incluídos.</li>
+          <li><strong>Joga como der.</strong> Teclado e mouse, controle ou toque no celular, com gráficos que se ajustam à máquina.</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- ============================================================
-         NOVA SEÇÃO: CONTROLE UNIVERSAL V-1.0
-    ============================================================ -->
-    <section id="controle-universal" class="section section-dark">
-        <div class="container">
-            <div class="controle-grid">
-                <!-- Vídeo incorporado -->
-                <div class="reveal">
-                    <div class="video-responsive">
-                        <iframe 
-                            src="https://www.youtube.com/embed/mjb4387u1nM?si=wGijkw0yw3RqAuSM" 
-                            title="Controle Universal V-1.0 - Apresentação" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            referrerpolicy="strict-origin-when-cross-origin" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                </div>
-                <!-- Descrição -->
-                <div class="controle-text reveal delay-2">
-                    <span class="feature-badge">✨ PROJETO CARRO-CHEFE</span>
-                    <h2 class="heading-lg">Controle Universal <span style="color:var(--gold)">V-1.0</span></h2>
-                    <div class="divider-gold" style="margin: 20px 0 20px 0;"></div>
-                    <p>
-                        O primeiro projeto de um <strong>kit completo voltado à robótica educacional</strong>. 
-                        O Controle Universal foi pensado para <strong>interagir com qualquer dispositivo, qualquer software e qualquer projeto de robótica</strong> que eu possa desenvolver. 
-                        Mais que um controle remoto: é a peça central de um <strong>ecossistema educacional</strong> focado em <strong>controle, automação e inteligência artificial</strong>.
-                    </p>
-                    <div class="feature-list-compact">
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
-                            <div>
-                                <div class="feature-title">Universalidade total</div>
-                                <div class="feature-desc">Compatível com qualquer dispositivo (PC, smartphone, tablet) e qualquer software via protocolos abertos.</div>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fas fa-microchip"></i></div>
-                            <div>
-                                <div class="feature-title">Integração com robótica</div>
-                                <div class="feature-desc">Rovers, braços robóticos, drones ou qualquer projeto — o controle se adapta via firmware modular.</div>
-                            </div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon"><i class="fas fa-brain"></i></div>
-                            <div>
-                                <div class="feature-title">Ecossistema IA & Automação</div>
-                                <div class="feature-desc">Plataforma educacional para ensinar controle, automação industrial e IA embarcada na prática.</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="margin-top: 30px;">
-                        <a href="https://www.youtube.com/watch?v=mjb4387u1nM" target="_blank" class="btn btn-primary">
-                            <i class="fab fa-youtube"></i> Assistir ao vídeo completo
-                        </a>
-                        <a href="#projetos" class="btn btn-outline" style="margin-left: 12px;">
-                            <i class="fas fa-cube"></i> Explorar projetos
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <section class="caso montacerto" id="montacerto">
+      <div class="caso-cabeca">
+        <h2>MontaCerto</h2>
+        <p>Você responde 6 perguntas e recebe o PC ou notebook certo para o seu uso e o seu bolso, com peças compatíveis e o motivo de cada escolha. Grátis e sem cadastro.</p>
+        <div class="acoes">
+          <a class="btn btn-mc" href="https://montacerto.app.br/montar" target="_blank" rel="noopener">Montar meu PC</a>
+          <a class="btn btn-linha" href="https://montacerto.app.br" target="_blank" rel="noopener">Ver o site</a>
         </div>
+      </div>
+      <figure class="tela">
+        <video class="auto" src="assets/video/montacerto.mp4" poster="assets/img/montacerto-capa.webp" muted loop playsinline controls preload="none" aria-label="Gravação do assistente do MontaCerto do começo ao resultado"></video>
+        <figcaption>Gravado no site no ar: das perguntas até a montagem pronta.</figcaption>
+      </figure>
+      <div class="bastidores">
+        <h3>Um produto inteiro, não só a vitrine</h3>
+        <ul>
+          <li><strong>Comparador e ranking.</strong> Mais de 100 produtos com ficha técnica, nota de desempenho e custo por real gasto.</li>
+          <li><strong>Painel administrativo próprio.</strong> Cadastro, métricas, vendas, equipe e gerador de ofertas para WhatsApp.</li>
+          <li><strong>Node sem dependências.</strong> Pode ser instalado no celular como aplicativo.</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Projetos -->
-    <section id="projetos" class="section section-dark">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="label-mono">Portfólio</span>
-                <div class="divider-gold"></div>
-                <h2 class="heading-lg">Projetos que <span style="color:var(--gold)">existem</span></h2>
-            </div>
-
-            <div class="filter-bar reveal delay-1">
-                <button class="filter-btn active" data-filter="todos">Todos</button>
-                <button class="filter-btn" data-filter="web">Web</button>
-                <button class="filter-btn" data-filter="app">Apps</button>
-                <button class="filter-btn" data-filter="game">Games</button>
-                <button class="filter-btn" data-filter="robotica">Robótica</button>
-            </div>
-
-            <div class="projects-grid" id="projectsGrid">
-                <!-- AxMirrors -->
-                <article class="project-card reveal delay-1" data-category="web">
-                    <div class="card-image-wrap">
-                        <img src="axmirrors.png" alt="AxMirrors" class="card-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;color:#333\'><i class=\'fas fa-store\'></i></div>'">
-                        <span class="card-category-badge">E-commerce</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">AxMirrors</h3>
-                        <p class="card-description">Loja online completa com design personalizado, sistema de produtos e experiência de compra otimizada.</p>
-                        <div class="tech-chips">
-                            <span class="chip">HTML/CSS</span><span class="chip">JavaScript</span><span class="chip">E-commerce</span>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://axmirrors.com.br/" target="_blank" class="project-link">
-                                Ver ao vivo <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Umbra -->
-                <article class="project-card reveal delay-2" data-category="game">
-                    <div class="card-image-wrap">
-                        <img src="umbra.png" alt="Umbra" class="card-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;color:#333\'><i class=\'fas fa-gamepad\'></i></div>'">
-                        <span class="card-category-badge">Game</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">Umbra: Guerra dos Espíritos</h3>
-                        <p class="card-description">Jogo de navegador em JavaScript puro — mecânicas próprias, arte original e narrativa envolvente.</p>
-                        <div class="tech-chips">
-                            <span class="chip">JavaScript</span><span class="chip">Canvas API</span><span class="chip">Game Dev</span>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://gahsouzadev.github.io/UMBRA/" target="_blank" class="project-link">
-                                Jogar <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- OrganizeDay -->
-                <article class="project-card reveal delay-3" data-category="app">
-                    <div class="card-image-wrap">
-                        <img src="organizeday.png" alt="OrganizeDay" class="card-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;color:#333\'><i class=\'fas fa-calendar-check\'></i></div>'">
-                        <span class="card-category-badge">Produtividade</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">OrganizeDay</h3>
-                        <p class="card-description">Aplicativo web progressivo (PWA) para gerenciamento de tarefas, rotinas e organização do tempo.</p>
-                        <div class="tech-chips">
-                            <span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">PWA</span>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://gahsouzadev.github.io/OrganizeDay/" target="_blank" class="project-link">
-                                Abrir app <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Asthor Barden -->
-                <article class="project-card reveal delay-4" data-category="web">
-                    <div class="card-image-wrap">
-                        <img src="asthor.png" alt="Asthor Barden" class="card-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;color:#333\'><i class=\'fas fa-graduation-cap\'></i></div>'">
-                        <span class="card-category-badge">Educação</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">Asthor Barden Jogos</h3>
-                        <p class="card-description">Plataforma educacional gamificada com jogos pedagógicos para estimular o aprendizado.</p>
-                        <div class="tech-chips">
-                            <span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">Ed-Tech</span>
-                        </div>
-                        <div class="card-footer">
-                            <a href="https://asthor-barden.github.io/AsthorBardenJogos/" target="_blank" class="project-link">
-                                Ver projeto <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Rover ESP32 -->
-                <article class="project-card reveal delay-5" data-category="robotica">
-                    <div class="card-image-wrap">
-                        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;color:#333;background:var(--gray-700)">
-                            <i class="fas fa-satellite-dish"></i>
-                        </div>
-                        <span class="card-category-badge" style="background:rgba(217,142,4,0.3);">Em breve</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">Rover ESP32-CAM</h3>
-                        <p class="card-description">Rover autônomo com câmera, visão computacional em tempo real e detecção de obstáculos com IA embarcada.</p>
-                        <div class="tech-chips">
-                            <span class="chip">ESP32-CAM</span><span class="chip">OpenCV</span><span class="chip">C++</span><span class="chip">Python</span>
-                        </div>
-                        <div class="card-footer">
-                            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gold);">
-                                <i class="fas fa-clock"></i> Em breve no canal
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Braço Robótico -->
-                <article class="project-card reveal delay-5" data-category="robotica">
-                    <div class="card-image-wrap">
-                        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;color:#333;background:var(--gray-700)">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <span class="card-category-badge" style="background:rgba(217,142,4,0.3);">Em breve</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="card-title">Braço Robótico Educacional</h3>
-                        <p class="card-description">Braço de 4 eixos com ESP32, interface web para programação e controle preciso de servos.</p>
-                        <div class="tech-chips">
-                            <span class="chip">ESP32</span><span class="chip">Servos</span><span class="chip">WebSocket</span>
-                        </div>
-                        <div class="card-footer">
-                            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gold);">
-                                <i class="fas fa-clock"></i> Em breve
-                            </span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
+    <section class="secao" id="jogos">
+      <h2>Mais jogos</h2>
+      <p class="intro">Todos abrem no navegador. Alguns pedem câmera, porque se joga com as mãos.</p>
+      <ul class="estante" id="lista-jogos"></ul>
     </section>
 
-    <!-- Recursos -->
-    <section id="recursos" class="section section-black">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="label-mono">Downloads & Tutoriais</span>
-                <div class="divider-gold"></div>
-                <h2 class="heading-lg">Recursos para <span style="color:var(--gold)">builders</span></h2>
-            </div>
-            <div class="resources-coming reveal">
-                <i class="fas fa-box-open" style="font-size:2.5rem;color:var(--gold);margin-bottom:20px;display:block"></i>
-                <h3 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:16px">Conteúdo chegando em breve</h3>
-                <p style="color:var(--gray-400);max-width:500px;margin:0 auto 28px">
-                    Códigos, esquemas de circuito, arquivos 3D e guias completos dos projetos documentados no canal. Tudo open-source e organizado por projeto.
-                </p>
-                <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="btn btn-primary">
-                    <i class="fab fa-youtube"></i> Acompanhe no canal
-                </a>
-            </div>
-            <div class="resources-grid reveal delay-2">
-                <div class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-code"></i></div>
-                    <h4 class="feature-title" style="margin-bottom:8px">Código-fonte</h4>
-                    <p class="feature-desc">Repositórios completos — firmware ESP32, scripts Python, front-ends e mais.</p>
-                </div>
-                <div class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-microchip"></i></div>
-                    <h4 class="feature-title" style="margin-bottom:8px">Esquemas de Circuito</h4>
-                    <p class="feature-desc">Diagramas elétricos e lista de componentes para replicar cada projeto.</p>
-                </div>
-                <div class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-cube"></i></div>
-                    <h4 class="feature-title" style="margin-bottom:8px">Arquivos 3D & CAD</h4>
-                    <p class="feature-desc">Modelos para impressão 3D das peças mecânicas utilizadas nos robôs.</p>
-                </div>
-                <div class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-book-open"></i></div>
-                    <h4 class="feature-title" style="margin-bottom:8px">Guias & Documentação</h4>
-                    <p class="feature-desc">Passo a passo detalhado da construção de cada projeto.</p>
-                </div>
-                <div class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h4 class="feature-title" style="margin-bottom:8px">Cursos (em breve)</h4>
-                    <p class="feature-desc">Conteúdo aprofundado sobre robótica, ESP32 e IA embarcada.</p>
-                </div>
-                <div class="resource-card">
-                    <div class="resource-icon"><i class="fas fa-users"></i></div>
-                    <h4 class="feature-title" style="margin-bottom:8px">Comunidade</h4>
-                    <p class="feature-desc">Espaço para troca de projetos, dúvidas e colaboração entre makers.</p>
-                </div>
-            </div>
-        </div>
+    <section class="secao" id="programas">
+      <h2>Programas e experimentos</h2>
+      <p class="intro">Ferramentas, painéis, inteligência artificial no navegador e 3D.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por assunto"></div>
+      <ul class="estante" id="lista-programas"></ul>
+      <h3 class="sub">Sites para negócios</h3>
+      <ul class="negocios">
+        <li><a href="https://gahsouzadev.github.io/solucoes-financeiras-bruno-alves/" target="_blank" rel="noopener">Bruno Alves Soluções Financeiras</a><span>correspondente bancário</span></li>
+        <li><a href="https://gahsouzadev.github.io/Site-Clah-Maria-Fotografia/" target="_blank" rel="noopener">Clah Maria Fotografia</a><span>portfólio de fotógrafa</span></li>
+        <li><a href="https://gahsouzadev.github.io/FacilitaConstrutora/" target="_blank" rel="noopener">Facilita Construtora</a><span>modelo 3D de casa</span></li>
+        <li><a href="https://asthor-barden.github.io/AsthorBardenJogos/" target="_blank" rel="noopener">Asthor Barden Jogos</a><span>jogos pedagógicos</span></li>
+      </ul>
     </section>
 
-    <!-- Contato -->
-    <section id="contato" class="section section-dark">
-        <div class="container">
-            <div class="contact-grid">
-                <div class="reveal">
-                    <span class="label-mono">Fale comigo</span>
-                    <div class="divider-gold"></div>
-                    <h2 class="heading-lg">Vamos construir<br><span style="color:var(--gold)">algo juntos?</span></h2>
-                    <p style="color:var(--gray-200);margin:24px 0 40px;line-height:1.8">
-                        Aberto a projetos, colaborações e parcerias. Se tem uma ideia ou desafio tecnológico, vamos conversar.
-                    </p>
-                    <div class="contact-links-list">
-                        <a href="https://github.com/GahSouzaDev" target="_blank" class="contact-link-card">
-                            <i class="fab fa-github" style="color:var(--gold);font-size:1.2rem;width:28px"></i>
-                            <div>
-                                <div class="label-mono" style="margin-bottom:2px;font-size:0.6rem">GitHub</div>
-                                <span style="font-weight:500">GahSouzaDev</span>
-                            </div>
-                            <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray-500)"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/emerson-gabriel-souza-558841324/" target="_blank" class="contact-link-card">
-                            <i class="fab fa-linkedin" style="color:var(--gold);font-size:1.2rem;width:28px"></i>
-                            <div>
-                                <div class="label-mono" style="margin-bottom:2px;font-size:0.6rem">LinkedIn</div>
-                                <span style="font-weight:500">Emerson Gabriel Souza</span>
-                            </div>
-                            <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray-500)"></i>
-                        </a>
-                        <a href="https://www.instagram.com/gahsouzadev/" target="_blank" class="contact-link-card">
-                            <i class="fab fa-instagram" style="color:var(--gold);font-size:1.2rem;width:28px"></i>
-                            <div>
-                                <div class="label-mono" style="margin-bottom:2px;font-size:0.6rem">Instagram</div>
-                                <span style="font-weight:500">@gahsouzadev</span>
-                            </div>
-                            <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray-500)"></i>
-                        </a>
-                        <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="contact-link-card">
-                            <i class="fab fa-youtube" style="color:#FF0000;font-size:1.2rem;width:28px"></i>
-                            <div>
-                                <div class="label-mono" style="margin-bottom:2px;font-size:0.6rem">YouTube</div>
-                                <span style="font-weight:500">@GahSouzaDev</span>
-                            </div>
-                            <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--gray-500)"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="reveal delay-2">
-                    <div class="email-highlight">
-                        <span class="label-mono">Email direto</span>
-                        <h3 class="heading-md" style="margin:16px 0">Sem formulários,<br>direto ao ponto.</h3>
-                        <p style="color:rgba(0,0,0,0.65);margin-bottom:32px;line-height:1.6">
-                            Clique no botão e seu cliente de email abre com meu endereço. Simples assim.
-                        </p>
-                        <a href="mailto:gahsouzadev@gmail.com?subject=Olá%20Gah!" class="btn btn-dark">
-                            <i class="fas fa-envelope"></i> Enviar Email
-                        </a>
-                        <div style="margin-top:24px;font-family:var(--font-mono);font-size:0.7rem;color:rgba(0,0,0,0.5)">
-                            gahsouzadev@gmail.com
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="baixar" id="baixar">
+      <h2>Baixar</h2>
+      <p class="intro">Tudo de graça. Os dois gravadores são um arquivo só: baixe e abra no Chrome ou no Edge, sem instalar.</p>
+      <ul class="downloads">
+        <li>
+          <div><h3>LeveRec, gravador de tela</h3><p>Grava janela, tela ou região em MP4, com janela flutuante e corte de vídeo. Nada sai do seu computador.</p></div>
+          <span class="peso">246 KB, abre no navegador</span>
+          <a class="btn btn-claro" href="downloads/leverec-gravador-de-tela.html" download>Baixar LeveRec</a>
+        </li>
+        <li>
+          <div><h3>Gravador de som do PC</h3><p>Grave o áudio do computador, corte trechos, ajuste o volume e salve em MP3.</p></div>
+          <span class="peso">192 KB, abre no navegador</span>
+          <a class="btn btn-claro" href="downloads/gravador-de-audio-pc.html" download>Baixar gravador</a>
+        </li>
+        <li>
+          <div><h3>Drone Battle</h3><p>Batalha de drones online com servidor local para Windows.</p></div>
+          <span class="peso">ZIP, licença MIT</span>
+          <a class="btn btn-linha" href="https://github.com/GahSouzaDev/Drone-Battle/archive/refs/heads/main.zip">Baixar ZIP</a>
+        </li>
+        <li>
+          <div><h3>D.I.N.O., o robô bípede</h3><p>Código do Droid Interativo de Navegação e Orientação.</p></div>
+          <span class="peso">ZIP, licença MIT</span>
+          <a class="btn btn-linha" href="https://github.com/GahSouzaDev/D.I.N.O.-Droid-Interativo-de-Navegacao-e-Orientacao/archive/refs/heads/main.zip">Baixar ZIP</a>
+        </li>
+        <li>
+          <div><h3>Projetos de Arduino e ESP32</h3><p>Carro segue linha, controle por Bluetooth e pela web, e outros.</p></div>
+          <span class="peso">ZIP, licença MIT</span>
+          <a class="btn btn-linha" href="https://github.com/GahSouzaDev/Projetos-Robotica-Arduino-ESP-32/archive/refs/heads/main.zip">Baixar ZIP</a>
+        </li>
+        <li>
+          <div><h3>Ardublock 3.0 em português</h3><p>Tradução para programar Arduino por blocos em português.</p></div>
+          <span class="peso">ZIP</span>
+          <a class="btn btn-linha" href="https://github.com/GahSouzaDev/Ardublock-3.0-Portugues-BR-/archive/refs/heads/main.zip">Baixar ZIP</a>
+        </li>
+      </ul>
+      <p class="nota">O LastLine e o MontaCerto também podem ser instalados como aplicativo: abra o site e escolha “Instalar” no menu do navegador.</p>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <a href="#" class="nav-logo">Gah<span>Souza</span>.dev</a>
-                <div class="footer-links">
-                    <a href="#sobre">Sobre</a>
-                    <a href="#canal">Canal</a>
-                    <a href="#controle-universal">Controle</a>
-                    <a href="#projetos">Projetos</a>
-                    <a href="#recursos">Recursos</a>
-                    <a href="#contato">Contato</a>
-                </div>
-                <div class="social-icons">
-                    <a href="https://github.com/GahSouzaDev" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/emerson-gabriel-souza-558841324/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.instagram.com/gahsouzadev/" target="_blank" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.youtube.com/@GahSouzaDev" target="_blank" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                </div>
-                <div class="copyright">
-                    © 2025 Emerson Gabriel Souza — Gah<span style="color:var(--gold)">Souza</span>.dev · Feito com código, hardware e <span style="color:var(--gold)">∞</span> café.
-                </div>
-            </div>
+    <section class="secao robotica" id="robotica">
+      <h2>Quando o código sai da tela</h2>
+      <p class="intro">Também construo hardware: robôs, controles e automação com Arduino e ESP32.</p>
+      <figure class="dino">
+        <img src="assets/img/dino.webp" loading="lazy" width="1400" height="589" alt="O robô bípede D.I.N.O. visto de três ângulos">
+        <figcaption>D.I.N.O., um robô bípede montado e programado do zero. <a href="https://github.com/GahSouzaDev/D.I.N.O.-Droid-Interativo-de-Navegacao-e-Orientacao" target="_blank" rel="noopener">Ver o código</a></figcaption>
+      </figure>
+      <div class="controle">
+        <button type="button" class="video-yt" data-yt="mjb4387u1nM">
+          <img src="https://i.ytimg.com/vi/mjb4387u1nM/hqdefault.jpg" loading="lazy" width="480" height="360" alt="">
+          <span>Assistir ao vídeo</span>
+        </button>
+        <div>
+          <h3>Controle Universal V-1.0</h3>
+          <p>A primeira peça de um kit de robótica educacional: um controle pensado para comandar robôs, programas e os próximos projetos que eu construir.</p>
+          <a class="btn btn-escuro" href="https://www.youtube.com/@GahSouzaDev" target="_blank" rel="noopener">Ver o canal no YouTube</a>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        (function() {
-            // ============================================================
-            // CURSOR CUSTOMIZADO
-            // ============================================================
-            const dot = document.getElementById('cursorDot');
-            const ring = document.getElementById('cursorRing');
-            let mouseX = -100, mouseY = -100;
-            let ringX = -100, ringY = -100;
+    <section class="sobre" id="sobre">
+      <div class="sobre-texto">
+        <h2>Sobre mim</h2>
+        <p class="grande">Sou o Emerson Gabriel, o Gah. Aprendo construindo, e só considero pronto quando outra pessoa consegue usar.</p>
+        <p>Cuido do projeto inteiro: tela, servidor, banco de dados, publicação e, quando precisa, a solda.</p>
+        <ol class="trajetoria">
+          <li><strong>Arduino ainda no ensino fundamental</strong><span>Foi onde a robótica me pegou, e segui aprendendo por conta própria.</span></li>
+          <li><strong>Equipes de robótica no SESI</strong><span>Projetos em grupo, com prazo e competição.</span></li>
+          <li><strong>Técnico em Eletrotécnica</strong><span>A base de hardware que uso até hoje.</span></li>
+          <li><strong>Hoje: Engenharia de Software e desenvolvimento</strong><span>Trabalho com robótica educacional na Asthor Barden, usando materiais recicláveis para a tecnologia chegar às crianças.</span></li>
+        </ol>
+        <p>Tenho <span id="n-repos">49</span> repositórios públicos no GitHub desde 2024. Dá para acompanhar a evolução projeto por projeto, inclusive os primeiros.</p>
+      </div>
+      <div class="ferramentas">
+        <h3>Com o que eu trabalho</h3>
+        <dl>
+          <div><dt>Na tela</dt><dd>HTML, CSS, JavaScript, React, Three.js</dd></div>
+          <div><dt>No servidor</dt><dd>Node, WebSocket, SQLite, PHP</dd></div>
+          <div><dt>No hardware</dt><dd>C++, Arduino, ESP32</dd></div>
+          <div><dt>Com IA e visão</dt><dd>Python, OpenCV, YOLO, TensorFlow</dd></div>
+          <div><dt>Para publicar</dt><dd>Git, GitHub Pages, Railway, Cloudflare</dd></div>
+        </dl>
+      </div>
+    </section>
 
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-            }, { passive: true });
+    <section class="contato" id="contato">
+      <h2>Tem um projeto? Me chama.</h2>
+      <p>Site, sistema, jogo, automação ou uma ideia que ainda não tem nome.</p>
+      <div class="acoes">
+        <a class="btn btn-claro" href="mailto:gahsouzadev@gmail.com?subject=Ol%C3%A1%20Gah">Enviar e-mail</a>
+        <button type="button" class="btn btn-linha" id="copiar" data-email="gahsouzadev@gmail.com">Copiar gahsouzadev@gmail.com</button>
+      </div>
+      <ul class="redes">
+        <li><a href="https://github.com/GahSouzaDev" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/emerson-gabriel-souza-558841324/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@GahSouzaDev" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.instagram.com/gahsouzadev/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </section>
+  </main>
 
-            // Elementos que ativam o estado hover do cursor
-            const hoverTargets = 'a, button, .tech-tag, .project-card, .contact-link-card, .feature-item, .resource-card, .video-placeholder';
-            document.querySelectorAll(hoverTargets).forEach(el => {
-                el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-                el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-            });
+  <footer>
+    <span>Emerson Gabriel Souza, 2026</span>
+    <a href="https://github.com/GahSouzaDev/SITE-REPOSITORIO" target="_blank" rel="noopener">Código deste site</a>
+  </footer>
 
-            function animateCursor() {
-                ringX += (mouseX - ringX) * 0.12;
-                ringY += (mouseY - ringY) * 0.12;
-                dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-                ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-                requestAnimationFrame(animateCursor);
-            }
-            animateCursor();
+  <dialog id="zoom" aria-label="Imagem ampliada">
+    <form method="dialog"><button class="btn btn-claro">Fechar</button></form>
+    <img alt="">
+  </dialog>
 
-            // ============================================================
-            // NAVEGAÇÃO
-            // ============================================================
-            const nav = document.getElementById('main-nav');
-            const navToggle = document.getElementById('navToggle');
-            const mobileMenu = document.getElementById('mobileMenu');
-
-            window.addEventListener('scroll', () => {
-                nav.classList.toggle('scrolled', window.scrollY > 50);
-            }, { passive: true });
-
-            navToggle.addEventListener('click', () => {
-                navToggle.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-                document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
-            });
-
-            document.querySelectorAll('.mobile-menu .nav-link, .mobile-menu .btn').forEach(link => {
-                link.addEventListener('click', () => {
-                    navToggle.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                    document.body.style.overflow = '';
-                });
-            });
-
-            // ============================================================
-            // SCROLL REVEAL (Intersection Observer)
-            // ============================================================
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
-
-            revealElements.forEach(el => revealObserver.observe(el));
-
-            // ============================================================
-            // FILTRO DE PROJETOS
-            // ============================================================
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const projectCards = document.querySelectorAll('.project-card');
-
-            filterButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterButtons.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    const filter = btn.dataset.filter;
-
-                    projectCards.forEach(card => {
-                        if (filter === 'todos' || card.dataset.category === filter) {
-                            card.style.display = 'flex';
-                            card.style.flexDirection = 'column';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-
-            // ============================================================
-            // SCROLL SUAVE PARA LINKS INTERNOS
-            // ============================================================
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        e.preventDefault();
-                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                });
-            });
-
-        })();
-    </script>
+  <script src="js/projetos.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

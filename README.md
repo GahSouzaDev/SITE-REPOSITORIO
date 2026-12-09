@@ -1,23 +1,24 @@
-------------------------------------[Link para acessar site.](gahsouza.com.br)------------------------------------
+# gahsouza.com.br
 
-Site Repositório
+Site pessoal de Emerson Gabriel Souza (Gah Souza): jogos, programas, downloads, robótica e sobre mim.
+HTML, CSS e JavaScript puros, publicado no GitHub Pages. Não precisa de build.
 
-Este é o meu site pessoal onde mostro meu portfólio, falo sobre minha trajetória como desenvolvedor e apresento alguns dos projetos em que trabalhei. O objetivo do site é servir como um repositório central para destacar minhas habilidades e minha carreira como desenvolvedor.
+## Como atualizar
 
-Sobre Mim:
-Desenvolvedor e entusiasta de robótica com uma jornada que começou na infância. Tive meu primeiro contato com Arduino ainda no ensino fundamental, o que despertou minha paixão por robótica e tecnologia. Autodidata desde cedo, fui me aperfeiçoando e me destaquei em equipes de robótica no SESI. Fiz um curso técnico de Eletrotécnica, aprofundando meus conhecimentos em hardware, e atualmente estou cursando Engenharia de Software. Trabalho como desenvolvedor em uma empresa focada em robótica educacional, onde ajudo a tornar a tecnologia acessível para crianças. Com o uso de materiais recicláveis, procuro desmistificar a robótica, quebrando barreiras e promovendo a sustentabilidade desde a base.
+| O que mudar | Onde |
+| --- | --- |
+| Adicionar jogo ou programa | `js/projetos.js` (uma linha por projeto) |
+| Textos e downloads | `index.html` |
+| Cores e layout | `css/style.css` |
+| Imagens e vídeos | `assets/` |
+| Arquivos para baixar | `downloads/` |
 
-Tecnologias Utilizadas:
-HTML
-CSS
-JavaScript
+`downloads/` guarda cópias: quando o LeveRec ou o gravador de som mudarem, copie a versão nova para lá.
 
-Funcionalidades:
-Exibição dos meus projetos em destaque
-Links para repositórios no GitHub
+## Ver no computador
 
-Seção sobre minha experiência e habilidades
-Contato direto para networking
+Abra o `index.html` no navegador.
 
+## Sobre mim
 
-
+Tive o primeiro contato com Arduino ainda no ensino fundamental. Participei de equipes de robótica no SESI, fiz curso técnico de Eletrotécnica e curso Engenharia de Software. Trabalho com robótica educacional, usando materiais recicláveis para tornar a tecnologia acessível a crianças.
