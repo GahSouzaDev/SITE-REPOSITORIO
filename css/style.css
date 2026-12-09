@@ -200,3 +200,20 @@ dialog form { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 .trajetoria li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: calc(.45em + 17px); bottom: 0; width: 3px; background: var(--linha); }
 .trajetoria strong, .trajetoria span { display: block; }
 .trajetoria span { color: var(--cinza); }
+
+/* abertura: título entra uma vez, linha por linha */
+h1 span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  h1 span { animation: sobe .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  h1 span:nth-child(2) { animation-delay: .14s; }
+  h1 span:nth-child(3) { animation-delay: .28s; }
+  .retrato { animation: aparece 1.2s ease-out .2s backwards; }
+}
+@keyframes sobe { from { opacity: 0; transform: translateY(.5em); } }
+@keyframes aparece { from { opacity: 0; } }
+
+.pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+.pilares div { border-top: 3px solid var(--laranja); padding-top: 12px; }
+.pilares dt { font: 800 1.35rem/1.1 var(--titulo); font-stretch: 85%; }
+.pilares dd { color: var(--cinza); margin-top: 2px; }
+@media (max-width: 640px) { .pilares { grid-template-columns: 1fr; gap: 14px; } }
