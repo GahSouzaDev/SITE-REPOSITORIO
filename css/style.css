@@ -201,12 +201,9 @@ dialog form { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 .trajetoria strong, .trajetoria span { display: block; }
 .trajetoria span { color: var(--cinza); }
 
-/* abertura: título entra uma vez, linha por linha */
-h1 span { display: block; }
+/* abertura: título e retrato entram uma vez */
 @media (prefers-reduced-motion: no-preference) {
-  h1 span { animation: sobe .8s cubic-bezier(.2, .8, .2, 1) backwards; }
-  h1 span:nth-child(2) { animation-delay: .14s; }
-  h1 span:nth-child(3) { animation-delay: .28s; }
+  h1 { animation: sobe .8s cubic-bezier(.2, .8, .2, 1) backwards; }
   .retrato { animation: aparece 1.2s ease-out .2s backwards; }
 }
 @keyframes sobe { from { opacity: 0; transform: translateY(.5em); } }
